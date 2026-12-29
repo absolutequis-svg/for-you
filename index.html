@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Для Влады</title>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#b76e79;--wine:#6e2e42;--gold:#c9a45c;--blush:#f4d6da;--cream:#fdf3e4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px 14px;overflow-x:hidden;
+ background:linear-gradient(165deg,var(--blush),#f9e6e1 50%,var(--cream)) fixed;color:var(--wine);
+ font:500 1.22rem/1.55 "Cormorant Garamond",Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0}#fx{z-index:5}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#start{position:relative;z-index:1;text-align:center;transition:opacity .5s .9s,transform .5s .9s}
+.env{position:relative;display:block;width:min(86vw,340px);aspect-ratio:3/2;perspective:900px;filter:drop-shadow(0 18px 24px #6e2e4233)}
+.env i{position:absolute;inset:0;display:block}
+.back{background:#d9a0a9;border-radius:8px}
+.letter{inset:8% 7%!important;background:#fffaf2;border-radius:6px;transition:transform .7s .5s}
+.front{background:linear-gradient(#efc7cc,#e8b7be);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:8px;z-index:2}
+.flap{background:#e3adb5;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;z-index:3;transition:transform .6s,z-index 0s .3s}
+.seal{position:absolute;left:50%;top:58%;width:68px;height:68px;margin:-34px;z-index:4;border-radius:48% 52% 50% 50%;
+ background:radial-gradient(circle at 35% 30%,#b04a62,#6e2e42);box-shadow:0 0 0 4px #8a3a50,0 4px 10px #0004;
+ color:#f0d493;font:34px/68px serif;transition:opacity .3s}
+.name{display:block;margin-top:22px;font:2.6rem "Marck Script",cursive}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .seal{opacity:0}
+.open .letter{transform:translateY(-45%)}
+.open#start{opacity:0;transform:translateY(30px)}
+.card{position:relative;z-index:1;width:100%;max-width:420px;padding:84px 28px;text-align:center;
+ background:#fffaf566;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ border:1px solid #fff9;border-radius:28px;box-shadow:0 20px 50px #6e2e4226,inset 0 0 0 7px #ffffff22,inset 0 0 0 8px #c9a45c66}
+h1{font:400 3.4rem/1.1 "Marck Script",cursive;color:var(--rose);margin-bottom:14px}
+.line{margin-bottom:10px;opacity:0;transform:translateY(10px);animation:in .9s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.corner{position:absolute;width:118px;height:118px;pointer-events:none}
+.c1{top:-6px;left:-6px}.c2{top:-6px;right:-6px;transform:scaleX(-1)}
+.c3{bottom:-6px;left:-6px;transform:scaleY(-1)}.c4{bottom:-6px;right:-6px;transform:scale(-1)}
+#more{margin-top:14px;padding:10px 24px;border-radius:99px;background:linear-gradient(135deg,var(--rose),#9c4c60);
+ color:#fff;box-shadow:0 0 0 2px var(--gold),0 8px 18px #6e2e4240}
+#more:active{transform:scale(.95)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}#bg{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><canvas id="fx"></canvas>
+
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="bouquet" viewBox="0 0 120 120">
+  <g fill="none" stroke="#c9a45c" stroke-width="1.4" stroke-linecap="round">
+   <path d="M35 35Q70 14 112 18M35 35Q14 70 18 112M40 40Q62 48 72 70"/>
+  </g>
+  <g fill="#a9b18f" opacity=".85">
+   <path id="leaf" d="M70 22q8-14 20-10q-7 13-20 10"/>
+   <use href="#leaf" transform="matrix(0 1 1 0 0 0)"/>
+   <path d="M90 20q10 2 14 14q-13 0-14-14M20 90q2 10 14 14q0-13-14-14M56 52q16-2 18 10q-14 4-18-10"/>
+  </g>
+  <g stroke="#fbe3e4" stroke-width="1.2">
+   <path fill="#e2a3ad" d="M36 9C50 6 58 18 57 25C70 33 66 50 55 53C52 66 36 68 29 58C15 62 5 50 11 39C4 27 14 14 25 18C27 12 30 10 36 9Z"/>
+   <path fill="#d28995" d="M36 19c11-1 18 8 16 16c4 10-6 19-16 16c-11 4-21-6-17-16c-2-9 6-17 17-16Z"/>
+   <path fill="#b76e79" d="M36 27c8 0 11 8 7 13c-4 8-17 6-17-3c0-6 4-10 10-10Z"/>
+  </g>
+  <path fill="none" stroke="#fbe3e4" stroke-width="1.4" d="M31 37c1-7 12-6 10 1c-2 5-8 3-7-1"/>
+  <g fill="#f0c4ca"><circle cx="76" cy="74" r="6"/><circle cx="114" cy="18" r="4"/><circle cx="18" cy="114" r="4"/></g>
+ </symbol>
+</svg>
+
+<button id="start" aria-label="Открыть конверт">
+ <span class="env"><i class="back"></i><i class="letter"></i><i class="front"></i><i class="flap"></i><span class="seal">♥</span></span>
+ <span class="name">Для Влады</span>
+</button>
+
+<main class="card" id="card" hidden>
+ <svg class="corner c1"><use href="#bouquet"/></svg><svg class="corner c2"><use href="#bouquet"/></svg>
+ <svg class="corner c3"><use href="#bouquet"/></svg><svg class="corner c4"><use href="#bouquet"/></svg>
+ <h1>Влада,</h1>
+ <p class="line">спасибо тебе за всё, я тебя очень люблю и ценю.</p>
+ <p class="line">Я никогда не пожалею, что познакомился с тобой,</p>
+ <p class="line">ты очень хорошая и замечательная.</p>
+ <p class="line">Надеюсь, ты встретишь этот год с улыбкой и проведёшь его счастливо.</p>
+ <p class="line">Я люблю тебя💋</p>
+ <button id="more" class="line">♥ Ещё немного любви</button>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const [bg,fx]=['bg','fx'].map($), B=bg.getContext('2d'), F=fx.getContext('2d');
+let W,H,burst=[];
+function size(){W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio,2);
+ for(const c of [bg,fx]){c.width=W*d;c.height=H*d;c.getContext('2d').setTransform(d,0,0,d,0,0)}}
+addEventListener('resize',size);size();
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const make=o=>({x:rnd(0,W),y:rnd(-H,0),s:rnd(6,11),vx:rnd(-.3,.3),vy:rnd(.35,.9),a:rnd(0,6),va:rnd(-.015,.015),
+ heart:Math.random()<.35,c:['#e2a3ad','#b76e79','#f0c4ca','#d9b56f'][Math.random()*4|0],...o});
+const petals=Array.from({length:22},()=>make());
+function draw(g,p,alpha){
+ g.save();g.translate(p.x,p.y);g.rotate(p.a);g.scale(p.s/10,p.s/10);g.globalAlpha=alpha;g.fillStyle=p.c;g.beginPath();
+ if(p.heart){g.moveTo(0,8);g.bezierCurveTo(-14,-2,-7,-12,0,-4);g.bezierCurveTo(7,-12,14,-2,0,8)}
+ else{g.moveTo(0,-10);g.bezierCurveTo(10,-6,8,8,0,10);g.bezierCurveTo(-8,6,-9,-5,0,-10)}
+ g.fill();g.restore();
+}
+let last=0;
+function tick(t){
+ const k=Math.min((t-last)/16.7||1,3);last=t;
+ B.clearRect(0,0,W,H);F.clearRect(0,0,W,H);
+ for(const p of petals){p.x+=(p.vx+Math.sin(p.a)*.3)*k;p.y+=p.vy*k;p.a+=p.va*k;
+  if(p.y>H+15)Object.assign(p,make({y:-15}));draw(B,p,.45)}
+ for(const p of burst){p.vy+=.12*k;p.vx*=.99;p.x+=p.vx*k;p.y+=p.vy*k;p.a+=p.va*k;p.life-=.007*k;draw(F,p,Math.max(0,Math.min(1,p.life)))}
+ burst=burst.filter(p=>p.life>0&&p.y<H+20);
+ requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+$('start').onclick=function(){
+ this.disabled=true;this.classList.add('open');
+ if(!calm)setTimeout(()=>{for(let i=0;i<45;i++)burst.push(make({x:W/2,y:H/2-30,vx:rnd(-4,4),vy:rnd(-8,-2),heart:true,life:1.2}))},600);
+ setTimeout(()=>{this.hidden=true;$('card').hidden=false;
+  document.querySelectorAll('.line').forEach((l,i)=>l.style.animationDelay=.3+i*1.1+'s')},calm?0:1500);
+};
+$('more').onclick=()=>{if(calm)return;
+ for(let i=0;i<120;i++)burst.push(make({x:rnd(0,W),y:rnd(-H*.6,-10),vx:rnd(-1.5,1.5),vy:rnd(1,3),va:rnd(-.1,.1),s:rnd(7,14),life:2}));
+};
+</script>
+</body>
+</html>
